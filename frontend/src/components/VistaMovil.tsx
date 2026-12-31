@@ -147,11 +147,11 @@ export function VistaMovil({ token }: VistaMovilProps) {
 
   if (rechazado || !token) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-center text-slate-200">
-        <BrandLogo className="mb-4 h-24 w-24 rounded-2xl ring-2 ring-amber-500/40" />
-        <WifiOff className="mb-2 h-8 w-8 text-red-400" />
-        <h1 className="text-xl font-bold text-white">Sesión QR inválida o expirada</h1>
-        <p className="mt-2 max-w-xs text-sm text-slate-400">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-brand-canvas p-6 text-center text-brand-espresso">
+        <BrandLogo className="mb-4 h-24 w-24 border border-brand-border" />
+        <WifiOff className="mb-2 h-6 w-6 text-brand-terracotta" />
+        <h1 className="text-lg font-semibold">Sesión QR inválida o expirada</h1>
+        <p className="mt-2 max-w-xs text-xs leading-relaxed text-brand-ink">
           Volvé a escanear el código QR desde la pantalla de la caja principal (tecla F4).
         </p>
       </div>
@@ -159,28 +159,32 @@ export function VistaMovil({ token }: VistaMovilProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 pb-24 text-slate-100">
+    <div className="flex min-h-screen flex-col bg-brand-canvas pb-20 text-brand-espresso">
       {/* Cabecera móvil */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-2.5">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-brand-border bg-brand-surface px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <BrandLogo className="h-9 w-9 ring-1 ring-amber-500/40" />
+          <BrandLogo className="h-9 w-9 border border-brand-border" />
           <div>
-            <h1 className="text-base font-bold leading-tight text-white">Buen Día Capilla</h1>
-            <p className="text-[11px] text-slate-400">Escáner Móvil · Carrito en vivo</p>
+            <h1 className="text-sm font-semibold leading-tight text-brand-espresso">
+              Buen Día Capilla
+            </h1>
+            <p className="text-[11px] text-brand-muted">Escáner móvil · Carrito en vivo</p>
           </div>
         </div>
         <div
-          className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-            conectado ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'
+          className={`flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium ${
+            conectado
+              ? 'border-brand-border bg-brand-canvas text-brand-olive'
+              : 'border-brand-terracotta/40 bg-brand-terracotta/10 text-brand-terracotta'
           }`}
         >
-          {conectado ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-          <span>{conectado ? 'Vinculado' : 'Offline'}</span>
+          {conectado ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
+          <span>{conectado ? 'Vinculado' : 'Sin conexión'}</span>
         </div>
       </header>
 
       {aviso && (
-        <div className="bg-amber-500 px-4 py-2 text-center text-xs font-bold text-slate-950">
+        <div className="border-b border-brand-border bg-brand-espresso px-4 py-2 text-center text-xs font-medium text-brand-cream">
           {aviso}
         </div>
       )}
@@ -191,18 +195,18 @@ export function VistaMovil({ token }: VistaMovilProps) {
           <button
             type="button"
             onClick={camaraActiva ? detenerCamara : iniciarCamara}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold ${
+            className={`flex w-full items-center justify-center gap-2 rounded-md py-3 text-xs font-semibold ${
               camaraActiva
-                ? 'bg-red-600 text-white'
-                : 'bg-sky-600 text-white active:bg-sky-500'
+                ? 'bg-brand-terracotta text-white'
+                : 'bg-brand-espresso text-brand-cream active:opacity-90'
             }`}
           >
-            {camaraActiva ? <CameraOff className="h-5 w-5" /> : <Camera className="h-5 w-5" />}
-            {camaraActiva ? 'Detener escáner' : 'Escanear código con cámara'}
+            {camaraActiva ? <CameraOff className="h-4 w-4" /> : <Camera className="h-4 w-4" />}
+            {camaraActiva ? 'Detener cámara' : 'Escanear código de barras'}
           </button>
 
           {camaraActiva && (
-            <div className="mt-2 overflow-hidden rounded-xl border border-sky-500/40 bg-black">
+            <div className="mt-2 overflow-hidden rounded-md border border-brand-border bg-black">
               <video ref={videoRef} playsInline muted className="h-48 w-full object-cover" />
             </div>
           )}
@@ -210,7 +214,7 @@ export function VistaMovil({ token }: VistaMovilProps) {
 
         {/* Buscador rápido */}
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-muted" />
           <input
             type="text"
             value={busqueda}
@@ -222,36 +226,33 @@ export function VistaMovil({ token }: VistaMovilProps) {
               }
             }}
             placeholder="Buscar producto o escribir código..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-9 pr-4 text-sm text-white placeholder-slate-400 focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-md border border-brand-border bg-brand-surface py-2.5 pl-9 pr-4 text-sm text-brand-espresso placeholder-brand-muted focus:border-brand-copper focus:outline-none"
           />
         </div>
 
         {/* Carrito compartido */}
-        <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-sm font-bold text-amber-400">
-              <ShoppingCart className="h-4 w-4" />
-              Carrito en Caja ({carrito.items.length})
+        <section className="rounded-md border border-brand-border bg-brand-surface p-3.5">
+          <div className="mb-2 flex items-center justify-between border-b border-brand-border pb-2">
+            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-espresso">
+              <ShoppingCart className="h-3.5 w-3.5 text-brand-copper" />
+              En caja ({carrito.items.length})
             </span>
-            <span className="font-mono text-base font-extrabold text-white">
+            <span className="font-mono text-sm font-bold tabular-nums text-brand-espresso">
               ${carrito.total.toLocaleString('es-AR')}
             </span>
           </div>
 
           {carrito.items.length === 0 ? (
-            <p className="py-3 text-center text-xs text-slate-500">
-              Carrito vacío. Tocá un producto abajo para enviarlo a la caja.
+            <p className="py-3 text-center text-xs text-brand-muted">
+              Carrito vacío. Tocá un producto abajo para enviarlo a caja.
             </p>
           ) : (
-            <div className="space-y-2">
+            <div className="divide-y divide-brand-border/70">
               {carrito.items.map((it) => (
-                <div
-                  key={it.producto_id}
-                  className="flex items-center justify-between rounded-lg bg-slate-950 px-2.5 py-2"
-                >
+                <div key={it.producto_id} className="flex items-center justify-between py-2">
                   <div className="min-w-0 flex-1 pr-2">
-                    <p className="truncate text-xs font-semibold text-white">{it.nombre}</p>
-                    <p className="font-mono text-[11px] text-amber-400">
+                    <p className="truncate text-xs font-medium text-brand-espresso">{it.nombre}</p>
+                    <p className="font-mono text-[11px] tabular-nums text-brand-copper">
                       ${it.subtotal.toLocaleString('es-AR')}
                     </p>
                   </div>
@@ -259,26 +260,26 @@ export function VistaMovil({ token }: VistaMovilProps) {
                     <button
                       type="button"
                       onClick={() => actualizarCantidad(it.producto_id, it.cantidad - 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded bg-slate-800 text-slate-200"
+                      className="flex h-7 w-7 items-center justify-center rounded border border-brand-border bg-brand-canvas text-brand-espresso"
                     >
-                      <Minus className="h-3.5 w-3.5" />
+                      <Minus className="h-3 w-3" />
                     </button>
-                    <span className="w-6 text-center font-mono text-xs font-bold">
+                    <span className="w-6 text-center font-mono text-xs font-semibold tabular-nums">
                       {it.cantidad}
                     </span>
                     <button
                       type="button"
                       onClick={() => actualizarCantidad(it.producto_id, it.cantidad + 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded bg-slate-800 text-slate-200"
+                      className="flex h-7 w-7 items-center justify-center rounded border border-brand-border bg-brand-canvas text-brand-espresso"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus className="h-3 w-3" />
                     </button>
                     <button
                       type="button"
                       onClick={() => quitarProducto(it.producto_id)}
-                      className="ml-1 p-1 text-slate-500"
+                      className="ml-1 p-1 text-brand-muted hover:text-brand-terracotta"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -287,20 +288,21 @@ export function VistaMovil({ token }: VistaMovilProps) {
           )}
         </section>
 
-        {/* Lista de productos para agregar */}
+        {/* Lista de productos */}
         <section className="space-y-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Productos
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+            Catálogo
           </h2>
           {productos.map((p) => (
             <div
               key={p.id}
-              className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 p-3"
+              className="flex items-center justify-between rounded-md border border-brand-border bg-brand-surface p-3"
             >
               <div className="min-w-0 flex-1 pr-3">
-                <p className="truncate text-sm font-semibold text-white">{p.nombre}</p>
-                <p className="font-mono text-xs text-amber-400">
-                  ${p.precio.toLocaleString('es-AR')} · {p.codigo_barras}
+                <p className="truncate text-sm font-medium text-brand-espresso">{p.nombre}</p>
+                <p className="font-mono text-xs tabular-nums text-brand-copper">
+                  ${p.precio.toLocaleString('es-AR')}{' '}
+                  <span className="text-brand-muted">· {p.codigo_barras}</span>
                 </p>
               </div>
               <button
@@ -309,9 +311,9 @@ export function VistaMovil({ token }: VistaMovilProps) {
                   agregarProducto(p.id, 1);
                   navigator.vibrate?.(40);
                 }}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-slate-950 active:bg-amber-400"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-copper text-white active:bg-brand-copper-hover"
               >
-                <Plus className="h-5 w-5" />
+                <Plus className="h-4 w-4" />
               </button>
             </div>
           ))}

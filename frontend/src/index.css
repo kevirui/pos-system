@@ -2,13 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Optimización para entorno Kiosco (Celeron / 4GB RAM): sin animaciones pesadas */
+/* ============================================================================
+ * Paleta Oficial — Buen Día Capilla (extraída del logotipo)
+ * Estándar de diseño minimalista, sobrio y formal para Caja y Companion Móvil
+ * ============================================================================ */
+:root {
+  /* Superficies cálidas y neutras */
+  --brand-cream: #fdfde6;
+  --brand-canvas: #faf8f0;
+  --brand-surface: #ffffff;
+  --brand-subtle: #f3efe2;
+  --brand-border: #e4ddd0;
+  --brand-border-strong: #cfc4b2;
+
+  /* Tintas y jerarquía tipográfica (base #2D1F10) */
+  --brand-espresso: #2d1f10;
+  --brand-ink-secondary: #6b5a49;
+  --brand-ink-muted: #968674;
+
+  /* Acentos oficiales del logotipo */
+  --brand-copper: #965638;
+  --brand-copper-hover: #7e472d;
+  --brand-ochre: #cc8644;
+  --brand-sun: #f9c938;
+  --brand-blush: #f1bb9a;
+  --brand-mist: #a8c6d0;
+  --brand-slate: #43626d;
+  --brand-olive: #3d3917;
+  --brand-terracotta: #b83f14;
+}
+
+/* Optimización para entorno Kiosco (Celeron / 4GB RAM) */
 html,
 body,
 #root {
   height: 100%;
   margin: 0;
   padding: 0;
+  background-color: var(--brand-canvas);
+  color: var(--brand-espresso);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Soporte dinámico de impresión para BrandLogo (color si la impresora lo permite, mono en B/N) */

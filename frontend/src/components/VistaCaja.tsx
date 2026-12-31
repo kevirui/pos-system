@@ -55,7 +55,6 @@ export function VistaCaja() {
     onErrorMensaje: mostrarAlerta,
   });
 
-  // Cargar catálogo inicial / filtrar en vivo
   useEffect(() => {
     let cancelado = false;
     const cargar = async () => {
@@ -106,7 +105,6 @@ export function VistaCaja() {
     [cobrando, carrito.items.length, metodoPago, mostrarAlerta]
   );
 
-  // Atajos de teclado de caja (F2, F4, F8, F9, Esc)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'F2') {
@@ -135,7 +133,6 @@ export function VistaCaja() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [emitirVenta, qrAbierto, busqueda]);
 
-  // Enter en buscador: soporta lector de códigos de barras HID o selección rápida
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'Enter') return;
     e.preventDefault();
@@ -162,7 +159,7 @@ export function VistaCaja() {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-brand-canvas text-brand-espresso">
       <HeaderCaja
         conectado={conectado}
         clientesMoviles={carrito.clientes_moviles}
@@ -171,23 +168,25 @@ export function VistaCaja() {
 
       {/* Alertas / Confirmación de venta */}
       {alerta && (
-        <div className="bg-red-600 px-4 py-2 text-center text-sm font-semibold text-white">
+        <div className="border-b border-brand-terracotta/30 bg-brand-terracotta/10 px-5 py-2 text-center text-xs font-semibold text-brand-terracotta">
           {alerta}
         </div>
       )}
       {ultimaVenta && (
-        <div className="flex items-center justify-between border-b border-emerald-500/30 bg-emerald-950/80 px-4 py-2 text-sm text-emerald-200">
+        <div className="flex items-center justify-between border-b border-brand-border bg-brand-subtle px-5 py-2 text-xs text-brand-espresso">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-brand-olive" />
             <span>
               <strong>
                 {ultimaVenta.tipo === 'C' ? 'Factura C (ARCA)' : 'Comprobante X'}
               </strong>{' '}
               #{String(ultimaVenta.punto_venta).padStart(4, '0')}-
               {String(ultimaVenta.nro_comprobante).padStart(8, '0')} · Total:{' '}
-              <strong>${ultimaVenta.total.toLocaleString('es-AR')}</strong>
+              <strong className="tabular-nums">
+                ${ultimaVenta.total.toLocaleString('es-AR')}
+              </strong>
               {ultimaVenta.cae && (
-                <span className="ml-2 font-mono text-xs text-emerald-300">
+                <span className="ml-2 font-mono text-[11px] text-brand-ink">
                   CAE: {ultimaVenta.cae} (Vto: {ultimaVenta.cae_vencimiento})
                 </span>
               )}
@@ -196,7 +195,7 @@ export function VistaCaja() {
           <button
             type="button"
             onClick={() => setUltimaVenta(null)}
-            className="text-xs underline hover:text-white"
+            className="text-[11px] font-medium text-brand-ink underline hover:text-brand-espresso"
           >
             Cerrar
           </button>
@@ -206,9 +205,9 @@ export function VistaCaja() {
       {/* Cuerpo principal en 2 columnas */}
       <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
         {/* Columna izquierda: Buscador HID + Catálogo */}
-        <section className="flex min-h-0 flex-col border-r border-slate-800 p-4 lg:col-span-7">
-          <div className="relative mb-3">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+        <section className="flex min-h-0 flex-col p-5 lg:col-span-7">
+          <div className="relative mb-4">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-muted" />
             <input
               ref={searchInputRef}
               type="text"
@@ -216,63 +215,65 @@ export function VistaCaja() {
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               onKeyDown={handleSearchKeyDown}
-              placeholder="Escanear código de barras o buscar producto... (F2)"
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-11 pr-24 text-base text-white placeholder-slate-400 focus:border-amber-500 focus:outline-none"
+              placeholder="Escanear código de barras o buscar producto..."
+              className="w-full rounded-md border border-brand-border bg-brand-surface py-2.5 pl-10 pr-24 text-sm text-brand-espresso placeholder-brand-muted focus:border-brand-copper focus:outline-none"
             />
-            <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1 text-xs text-slate-400">
-              <Barcode className="h-4 w-4" />
-              <span>HID</span>
+            <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-[11px] text-brand-muted">
+              <Barcode className="h-3.5 w-3.5" />
+              <kbd className="rounded border border-brand-border bg-brand-canvas px-1.5 py-0.5 font-mono text-[10px]">
+                F2
+              </kbd>
             </div>
           </div>
 
-          <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-3">
+          <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
             {productos.map((prod) => (
               <button
                 key={prod.id}
                 type="button"
                 onClick={() => agregarProducto(prod.id, 1)}
-                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900 p-3 text-left transition-colors hover:border-amber-500/60 hover:bg-slate-800 active:scale-[0.99]"
+                className="flex flex-col justify-between rounded-md border border-brand-border bg-brand-surface p-3.5 text-left transition-colors hover:border-brand-copper/70 hover:bg-brand-cream/40 active:bg-brand-subtle"
               >
                 <div>
-                  <span className="inline-block rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-brand-muted">
                     {prod.categoria}
                   </span>
-                  <h3 className="mt-1.5 line-clamp-2 text-sm font-semibold text-white">
+                  <h3 className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-brand-espresso">
                     {prod.nombre}
                   </h3>
                 </div>
-                <div className="mt-3 flex items-end justify-between">
-                  <span className="font-mono text-base font-bold text-amber-400">
+                <div className="mt-3 flex items-baseline justify-between border-t border-brand-border/60 pt-2">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-brand-copper">
                     ${prod.precio.toLocaleString('es-AR')}
                   </span>
-                  <span className="text-[11px] text-slate-400">
-                    Stock: {prod.stock} {prod.unidad}
+                  <span className="text-[11px] tabular-nums text-brand-muted">
+                    {prod.stock} {prod.unidad}
                   </span>
                 </div>
               </button>
             ))}
             {productos.length === 0 && (
-              <div className="col-span-full py-12 text-center text-sm text-slate-500">
-                No se encontraron productos para &quot;{busqueda}&quot;.
+              <div className="col-span-full py-12 text-center text-sm text-brand-muted">
+                Sin resultados para &quot;{busqueda}&quot;.
               </div>
             )}
           </div>
         </section>
 
-        {/* Columna derecha: Carrito sincronizado + Cobro */}
-        <section className="flex min-h-0 flex-col bg-slate-900/60 p-4 lg:col-span-5">
-          <div className="mb-3 flex items-center justify-between">
+        {/* Columna derecha: Ticket / Carrito sincronizado + Cobro */}
+        <section className="flex min-h-0 flex-col border-l border-brand-border bg-brand-surface p-5 lg:col-span-5">
+          <div className="mb-3 flex items-center justify-between border-b border-brand-border pb-3">
             <div className="flex items-center gap-2">
-              <ShoppingCart className="h-5 w-5 text-amber-400" />
-              <h2 className="text-base font-bold text-white">
-                Carrito Activo ({carrito.items.length})
+              <ShoppingCart className="h-4 w-4 text-brand-copper" />
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-espresso">
+                Detalle de venta ({carrito.items.length})
               </h2>
             </div>
             {carrito.items.length > 0 && (
               <button
                 type="button"
                 onClick={vaciarCarrito}
-                className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-400 hover:bg-red-950/60 hover:text-red-300"
+                className="flex items-center gap-1 rounded px-2 py-1 text-xs text-brand-muted hover:bg-brand-subtle hover:text-brand-terracotta"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Vaciar
@@ -280,16 +281,16 @@ export function VistaCaja() {
             )}
           </div>
 
-          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+          <div className="min-h-0 flex-1 divide-y divide-brand-border/70 overflow-y-auto pr-1">
             {carrito.items.map((item) => (
               <div
                 key={item.producto_id}
-                className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900 p-3"
+                className="flex items-center justify-between gap-2 py-3"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">{item.nombre}</p>
-                  <p className="text-xs text-slate-400">
-                    ${item.precio_unitario.toLocaleString('es-AR')} x {item.cantidad} {item.unidad}
+                  <p className="truncate text-sm font-medium text-brand-espresso">{item.nombre}</p>
+                  <p className="text-xs tabular-nums text-brand-muted">
+                    ${item.precio_unitario.toLocaleString('es-AR')} × {item.cantidad} {item.unidad}
                   </p>
                 </div>
 
@@ -297,54 +298,54 @@ export function VistaCaja() {
                   <button
                     type="button"
                     onClick={() => actualizarCantidad(item.producto_id, item.cantidad - 1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                    className="flex h-7 w-7 items-center justify-center rounded border border-brand-border bg-brand-canvas text-brand-espresso hover:bg-brand-subtle"
                   >
-                    <Minus className="h-3.5 w-3.5" />
+                    <Minus className="h-3 w-3" />
                   </button>
-                  <span className="w-8 text-center font-mono text-sm font-bold">
+                  <span className="w-7 text-center font-mono text-xs font-semibold tabular-nums">
                     {item.cantidad}
                   </span>
                   <button
                     type="button"
                     onClick={() => actualizarCantidad(item.producto_id, item.cantidad + 1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                    className="flex h-7 w-7 items-center justify-center rounded border border-brand-border bg-brand-canvas text-brand-espresso hover:bg-brand-subtle"
                   >
-                    <Plus className="h-3.5 w-3.5" />
+                    <Plus className="h-3 w-3" />
                   </button>
-                  <span className="w-20 text-right font-mono text-sm font-bold text-amber-400">
+                  <span className="w-20 text-right font-mono text-sm font-semibold tabular-nums text-brand-espresso">
                     ${item.subtotal.toLocaleString('es-AR')}
                   </span>
                   <button
                     type="button"
                     onClick={() => quitarProducto(item.producto_id)}
-                    className="ml-1 rounded p-1 text-slate-500 hover:text-red-400"
+                    className="ml-0.5 rounded p-1 text-brand-muted hover:text-brand-terracotta"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
             ))}
 
             {carrito.items.length === 0 && (
-              <div className="flex h-full flex-col items-center justify-center text-center text-slate-500">
-                <ShoppingCart className="mb-2 h-10 w-10 opacity-30" />
-                <p className="text-sm">Escaneá un producto o sumalo desde el celular.</p>
+              <div className="flex h-full flex-col items-center justify-center text-center text-brand-muted">
+                <ShoppingCart className="mb-2 h-8 w-8 opacity-35" />
+                <p className="text-xs">Escaneá un producto o sumalo desde el móvil vinculado.</p>
               </div>
             )}
           </div>
 
           {/* Panel inferior de cobro */}
-          <div className="mt-4 border-t border-slate-800 pt-3">
+          <div className="mt-4 border-t border-brand-border pt-4">
             <div className="mb-3 grid grid-cols-4 gap-1.5">
               {METODOS_PAGO.map((m) => (
                 <button
                   key={m.id}
                   type="button"
                   onClick={() => setMetodoPago(m.id)}
-                  className={`rounded-lg border py-1.5 text-xs font-semibold ${
+                  className={`rounded-md border py-1.5 text-xs font-medium transition-colors ${
                     metodoPago === m.id
-                      ? 'border-amber-500 bg-amber-500/20 text-amber-300'
-                      : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      ? 'border-brand-espresso bg-brand-espresso text-brand-cream'
+                      : 'border-brand-border bg-brand-canvas text-brand-ink hover:bg-brand-subtle'
                   }`}
                 >
                   {m.label}
@@ -352,9 +353,11 @@ export function VistaCaja() {
               ))}
             </div>
 
-            <div className="mb-3 flex items-baseline justify-between rounded-xl bg-slate-950 px-4 py-3">
-              <span className="text-sm font-medium text-slate-400">TOTAL A COBRAR</span>
-              <span className="font-mono text-3xl font-extrabold text-white">
+            <div className="mb-3 flex items-baseline justify-between rounded-md border border-brand-border bg-brand-canvas px-4 py-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brand-ink">
+                Total a cobrar
+              </span>
+              <span className="font-mono text-2xl font-bold tabular-nums text-brand-espresso">
                 ${carrito.total.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
               </span>
             </div>
@@ -364,12 +367,12 @@ export function VistaCaja() {
                 type="button"
                 disabled={cobrando || carrito.items.length === 0}
                 onClick={() => emitirVenta('X')}
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center justify-center gap-2 rounded-md bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-copper-hover disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Receipt className="h-5 w-5" />
-                <div className="text-left">
+                <Receipt className="h-4 w-4" />
+                <div className="text-left leading-tight">
                   <div>Comprobante X</div>
-                  <div className="text-[10px] font-normal text-emerald-100">Offline · F8</div>
+                  <div className="text-[10px] font-normal opacity-80">Interno · F8</div>
                 </div>
               </button>
 
@@ -377,12 +380,12 @@ export function VistaCaja() {
                 type="button"
                 disabled={cobrando || carrito.items.length === 0}
                 onClick={() => emitirVenta('C')}
-                className="flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-3.5 text-sm font-bold text-white hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center justify-center gap-2 rounded-md bg-brand-espresso px-4 py-3 text-sm font-semibold text-brand-cream transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <FileCheck2 className="h-5 w-5" />
-                <div className="text-left">
+                <FileCheck2 className="h-4 w-4" />
+                <div className="text-left leading-tight">
                   <div>Factura C</div>
-                  <div className="text-[10px] font-normal text-sky-100">ARCA / AFIP · F9</div>
+                  <div className="text-[10px] font-normal opacity-75">ARCA / AFIP · F9</div>
                 </div>
               </button>
             </div>

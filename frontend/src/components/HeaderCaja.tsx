@@ -81,11 +81,9 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
   const renderBateria = () => {
     if (!bateria) return null;
     const baja = bateria.disponible && !bateria.cargando && bateria.porcentaje <= 20;
-    const color = baja
-      ? 'text-red-400 border-red-500/40 bg-red-950/50'
-      : bateria.cargando
-        ? 'text-emerald-400 border-emerald-500/30 bg-emerald-950/40'
-        : 'text-slate-200 border-slate-700 bg-slate-800/80';
+    const tono = baja
+      ? 'border-brand-terracotta/40 bg-brand-terracotta/10 text-brand-terracotta'
+      : 'border-brand-border bg-brand-canvas text-brand-ink';
 
     const Icono = bateria.cargando
       ? BatteryCharging
@@ -95,10 +93,10 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
 
     return (
       <div
-        className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${color}`}
+        className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium tabular-nums ${tono}`}
         title={`Estado: ${bateria.estado} (${bateria.fuente})`}
       >
-        <Icono className="h-4 w-4" />
+        <Icono className="h-3.5 w-3.5" />
         <span>{bateria.disponible ? `${bateria.porcentaje}%` : 'AC'}</span>
       </div>
     );
@@ -106,55 +104,59 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
 
   return (
     <>
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4">
+      <header className="flex h-16 shrink-0 items-center justify-between border-b border-brand-border bg-brand-surface px-5">
         <div className="flex items-center gap-3">
-          <BrandLogo className="h-10 w-10 ring-1 ring-amber-500/40" />
+          <BrandLogo className="h-11 w-11 border border-brand-border" />
           <div>
-            <h1 className="text-base font-bold leading-tight text-white">
+            <h1 className="text-base font-semibold tracking-tight text-brand-espresso">
               Buen Día Capilla
             </h1>
-            <p className="text-[11px] text-slate-400">POS Local-First · Caja Principal</p>
+            <p className="text-[11px] uppercase tracking-wider text-brand-muted">
+              Punto de Venta · Caja Principal
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          {/* Estado WebSocket */}
+        <div className="flex items-center gap-2">
+          {/* Estado de conexión */}
           <div
-            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
+            className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium ${
               conectado
-                ? 'border-emerald-500/30 bg-emerald-950/40 text-emerald-400'
-                : 'border-red-500/40 bg-red-950/50 text-red-400'
+                ? 'border-brand-border bg-brand-canvas text-brand-olive'
+                : 'border-brand-terracotta/40 bg-brand-terracotta/10 text-brand-terracotta'
             }`}
           >
             {conectado ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-            <span>{conectado ? 'En línea' : 'Reconectando'}</span>
+            <span>{conectado ? 'Conectado' : 'Sin conexión'}</span>
           </div>
 
-          {/* Celulares vinculados + Botón QR (F4) */}
+          {/* Vinculación QR */}
           <button
             type="button"
             onClick={onAbrirQR}
-            className="flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-950/50 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-900/60"
+            className="flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-espresso transition-colors hover:border-brand-border-strong hover:bg-brand-subtle"
             title="Vincular celular por QR (F4)"
           >
-            <QrCode className="h-4 w-4" />
-            <span>QR Celular</span>
+            <QrCode className="h-3.5 w-3.5 text-brand-copper" />
+            <span>Vincular móvil</span>
             {clientesMoviles > 0 && (
-              <span className="ml-0.5 flex items-center gap-0.5 rounded bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
+              <span className="ml-0.5 flex items-center gap-0.5 rounded bg-brand-mist/40 px-1.5 py-0.5 text-[10px] font-semibold text-brand-slate">
                 <Smartphone className="h-3 w-3" />
                 {clientesMoviles}
               </span>
             )}
-            <kbd className="ml-1 hidden rounded bg-slate-800 px-1 text-[10px] text-slate-400 sm:inline">
+            <kbd className="ml-1 hidden rounded border border-brand-border bg-brand-canvas px-1 text-[10px] text-brand-muted sm:inline">
               F4
             </kbd>
           </button>
 
-          {/* Indicador de batería (reemplaza barra i3bar/polybar) */}
+          <div className="mx-1 h-5 w-px bg-brand-border" />
+
+          {/* Indicador de batería */}
           {renderBateria()}
 
           {/* Hora local */}
-          <span className="rounded-lg bg-slate-800 px-2.5 py-1 font-mono text-xs font-semibold text-slate-200">
+          <span className="rounded-md border border-brand-border bg-brand-canvas px-2.5 py-1.5 font-mono text-xs font-medium tabular-nums text-brand-espresso">
             {hora}
           </span>
 
@@ -162,10 +164,10 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
           <button
             type="button"
             onClick={() => setConfirmandoApagado(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-red-900/70"
-            title="Apagar netbook de forma segura"
+            className="flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-2.5 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-terracotta/50 hover:bg-brand-terracotta/10 hover:text-brand-terracotta"
+            title="Apagar equipo de forma segura"
           >
-            <Power className="h-4 w-4" />
+            <Power className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Apagar</span>
           </button>
         </div>
@@ -173,17 +175,17 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
 
       {/* Modal de confirmación de apagado */}
       {confirmandoApagado && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
-            <div className="mb-3 flex items-center gap-3 text-red-400">
-              <Power className="h-6 w-6" />
-              <h2 className="text-lg font-bold text-white">¿Apagar el sistema?</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-espresso/45 p-4">
+          <div className="w-full max-w-sm rounded-lg border border-brand-border bg-brand-surface p-6 shadow-lg">
+            <div className="mb-2 flex items-center gap-2.5 text-brand-espresso">
+              <Power className="h-5 w-5 text-brand-terracotta" />
+              <h2 className="text-base font-semibold">Apagar sistema</h2>
             </div>
-            <p className="mb-5 text-sm text-slate-300">
-              Se cerrará la caja y se ejecutará la secuencia segura de apagado del equipo.
+            <p className="mb-5 text-sm leading-relaxed text-brand-ink">
+              Se cerrará la sesión de caja y se ejecutará el apagado seguro del equipo.
             </p>
             {apagandoMsg && (
-              <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-950/50 p-3 text-xs text-amber-200">
+              <div className="mb-4 rounded-md border border-brand-ochre/40 bg-brand-subtle px-3 py-2 text-xs text-brand-espresso">
                 {apagandoMsg}
               </div>
             )}
@@ -191,16 +193,16 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
               <button
                 type="button"
                 onClick={() => setConfirmandoApagado(false)}
-                className="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700"
+                className="rounded-md border border-brand-border bg-brand-surface px-4 py-2 text-xs font-medium text-brand-ink hover:bg-brand-subtle"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={ejecutarApagado}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500"
+                className="rounded-md bg-brand-terracotta px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
               >
-                Sí, apagar ahora
+                Confirmar apagado
               </button>
             </div>
           </div>

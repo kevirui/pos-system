@@ -1,0 +1,23 @@
+[Unit]
+Description=Buen Día Capilla - POS Local-First (FastAPI + WebSockets + SPA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=buendiacapilla
+Group=buendiacapilla
+# Acceso a impresora térmica USB (/dev/usb/lp*)
+SupplementaryGroups=lp dialout
+WorkingDirectory=/home/buendiacapilla/pos-despensa/backend
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/buendiacapilla/pos-despensa/backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+Restart=always
+RestartSec=2
+
+# Optimización para netbook con 4 GB RAM
+MemoryMax=512M
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

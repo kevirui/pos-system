@@ -39,9 +39,17 @@ pos-despensa/
     └── actualizar.sh           # Script rápido de git pull + build + restart
 ```
 
-## Desarrollo Local (PC de escritorio)
+## Desarrollo Local y Pruebas (PC de escritorio)
 
-### 1. Backend
+### Opción rápida con Docker (un solo comando)
+Ideal para probar y desarrollar sin instalar Python ni Node localmente (en la netbook de 4 GB RAM se recomienda el servicio `systemd` nativo más abajo):
+
+```bash
+docker compose up --build
+```
+
+### Opción manual (sin Docker)
+#### 1. Backend
 ```bash
 cd backend
 python3 -m venv venv
@@ -51,7 +59,7 @@ cp .env.example .env
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### 2. Frontend (modo dev con HMR o compilado)
+#### 2. Frontend (modo dev con HMR o compilado)
 ```bash
 cd frontend
 npm install

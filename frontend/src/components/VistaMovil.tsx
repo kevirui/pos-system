@@ -94,7 +94,7 @@ export function VistaMovil({ token }: VistaMovilProps) {
 
   const iniciarCamara = async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
-      notificar('La cámara requiere HTTPS o Chrome Android. Usá el buscador rápido abajo.');
+      notificar('La cámara no está disponible. Podés buscar el producto abajo.');
       return;
     }
     try {
@@ -129,7 +129,7 @@ export function VistaMovil({ token }: VistaMovilProps) {
               ) {
                 ultimoCodigoRef.current = { code: raw, ts: now };
                 agregarPorCodigo(raw, 1);
-                notificar(`Escaneado: ${raw}`);
+                notificar(`Agregado: ${raw}`);
                 navigator.vibrate?.(60);
               }
             }
@@ -138,10 +138,10 @@ export function VistaMovil({ token }: VistaMovilProps) {
           }
         }, 350);
       } else {
-        notificar('Cámara activa (tu navegador no soporta BarcodeDetector nativo).');
+        notificar('Cámara activa. También podés buscar el producto abajo.');
       }
     } catch {
-      notificar('No se pudo abrir la cámara. Revisá los permisos o buscá por nombre/código.');
+      notificar('No se pudo abrir la cámara. Podés buscar el producto abajo.');
     }
   };
 
@@ -150,9 +150,9 @@ export function VistaMovil({ token }: VistaMovilProps) {
       <div className="flex min-h-screen flex-col items-center justify-center bg-brand-canvas p-6 text-center text-brand-espresso">
         <BrandLogo className="mb-4 h-24 w-24 border border-brand-border" />
         <WifiOff className="mb-2 h-6 w-6 text-brand-terracotta" />
-        <h1 className="text-lg font-semibold">Sesión QR inválida o expirada</h1>
+        <h1 className="text-lg font-semibold">Código vencido</h1>
         <p className="mt-2 max-w-xs text-xs leading-relaxed text-brand-ink">
-          Volvé a escanear el código QR desde la pantalla de la caja principal (tecla F4).
+          Volvé a escanear el código QR desde la caja.
         </p>
       </div>
     );
@@ -168,7 +168,7 @@ export function VistaMovil({ token }: VistaMovilProps) {
             <h1 className="text-sm font-semibold leading-tight text-brand-espresso">
               Buen Día Capilla
             </h1>
-            <p className="text-[11px] text-brand-muted">Escáner móvil · Carrito en vivo</p>
+            <p className="text-[11px] text-brand-muted">Escáner de caja</p>
           </div>
         </div>
         <div
@@ -179,7 +179,7 @@ export function VistaMovil({ token }: VistaMovilProps) {
           }`}
         >
           {conectado ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
-          <span>{conectado ? 'Vinculado' : 'Sin conexión'}</span>
+          <span>{conectado ? 'Conectado' : 'Sin conexión'}</span>
         </div>
       </header>
 

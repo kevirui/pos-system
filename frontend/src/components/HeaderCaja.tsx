@@ -94,10 +94,10 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
     return (
       <div
         className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium tabular-nums ${tono}`}
-        title={`Estado: ${bateria.estado} (${bateria.fuente})`}
+        title={bateria.disponible ? `Batería ${bateria.porcentaje}%` : 'Conectado a corriente'}
       >
         <Icono className="h-3.5 w-3.5" />
-        <span>{bateria.disponible ? `${bateria.porcentaje}%` : 'AC'}</span>
+        <span>{bateria.disponible ? `${bateria.porcentaje}%` : '100%'}</span>
       </div>
     );
   };
@@ -112,7 +112,7 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
               Buen Día Capilla
             </h1>
             <p className="text-[11px] uppercase tracking-wider text-brand-muted">
-              Punto de Venta · Caja Principal
+              Caja
             </p>
           </div>
         </div>
@@ -130,24 +130,21 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
             <span>{conectado ? 'Conectado' : 'Sin conexión'}</span>
           </div>
 
-          {/* Vinculación QR */}
+          {/* Conectar celular */}
           <button
             type="button"
             onClick={onAbrirQR}
             className="flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-espresso transition-colors hover:border-brand-border-strong hover:bg-brand-subtle"
-            title="Vincular celular por QR (F4)"
+            title="Conectar celular (F4)"
           >
             <QrCode className="h-3.5 w-3.5 text-brand-copper" />
-            <span>Vincular móvil</span>
+            <span>Celular</span>
             {clientesMoviles > 0 && (
               <span className="ml-0.5 flex items-center gap-0.5 rounded bg-brand-mist/40 px-1.5 py-0.5 text-[10px] font-semibold text-brand-slate">
                 <Smartphone className="h-3 w-3" />
                 {clientesMoviles}
               </span>
             )}
-            <kbd className="ml-1 hidden rounded border border-brand-border bg-brand-canvas px-1 text-[10px] text-brand-muted sm:inline">
-              F4
-            </kbd>
           </button>
 
           <div className="mx-1 h-5 w-px bg-brand-border" />
@@ -160,12 +157,12 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
             {hora}
           </span>
 
-          {/* Botón Apagar Sistema */}
+          {/* Botón Apagar */}
           <button
             type="button"
             onClick={() => setConfirmandoApagado(true)}
             className="flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-2.5 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-terracotta/50 hover:bg-brand-terracotta/10 hover:text-brand-terracotta"
-            title="Apagar equipo de forma segura"
+            title="Apagar equipo"
           >
             <Power className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Apagar</span>
@@ -175,17 +172,23 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
 
       {/* Modal de confirmación de apagado */}
       {confirmandoApagado && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-espresso/45 p-4">
-          <div className="w-full max-w-sm rounded-lg border border-brand-border bg-brand-surface p-6 shadow-lg">
-            <div className="mb-2 flex items-center gap-2.5 text-brand-espresso">
-              <Power className="h-5 w-5 text-brand-terracotta" />
-              <h2 className="text-base font-semibold">Apagar sistema</h2>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-espresso/45 p-4"
+          onClick={() => setConfirmandoApagado(false)}
+        >
+          <div
+            className="w-full max-w-xs rounded-lg border border-brand-border bg-brand-surface p-5 shadow-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center gap-2 text-brand-espresso">
+              <Power className="h-4 w-4 text-brand-terracotta" />
+              <h2 className="text-sm font-semibold">¿Apagar equipo?</h2>
             </div>
-            <p className="mb-5 text-sm leading-relaxed text-brand-ink">
-              Se cerrará la sesión de caja y se ejecutará el apagado seguro del equipo.
+            <p className="mb-4 text-xs leading-relaxed text-brand-ink">
+              Se cerrará la caja y se apagará la computadora.
             </p>
             {apagandoMsg && (
-              <div className="mb-4 rounded-md border border-brand-ochre/40 bg-brand-subtle px-3 py-2 text-xs text-brand-espresso">
+              <div className="mb-3 rounded-md border border-brand-ochre/40 bg-brand-subtle px-3 py-2 text-xs text-brand-espresso">
                 {apagandoMsg}
               </div>
             )}
@@ -193,16 +196,16 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
               <button
                 type="button"
                 onClick={() => setConfirmandoApagado(false)}
-                className="rounded-md border border-brand-border bg-brand-surface px-4 py-2 text-xs font-medium text-brand-ink hover:bg-brand-subtle"
+                className="rounded-md border border-brand-border bg-brand-surface px-3.5 py-1.5 text-xs font-medium text-brand-ink hover:bg-brand-subtle"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={ejecutarApagado}
-                className="rounded-md bg-brand-terracotta px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                className="rounded-md bg-brand-terracotta px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
               >
-                Confirmar apagado
+                Apagar
               </button>
             </div>
           </div>

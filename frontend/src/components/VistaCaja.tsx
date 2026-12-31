@@ -178,7 +178,7 @@ export function VistaCaja() {
             <CheckCircle2 className="h-4 w-4 text-brand-olive" />
             <span>
               <strong>
-                {ultimaVenta.tipo === 'C' ? 'Factura C (ARCA)' : 'Comprobante X'}
+                {ultimaVenta.tipo === 'C' ? 'Factura C' : 'Comprobante X'}
               </strong>{' '}
               #{String(ultimaVenta.punto_venta).padStart(4, '0')}-
               {String(ultimaVenta.nro_comprobante).padStart(8, '0')} · Total:{' '}
@@ -187,7 +187,7 @@ export function VistaCaja() {
               </strong>
               {ultimaVenta.cae && (
                 <span className="ml-2 font-mono text-[11px] text-brand-ink">
-                  CAE: {ultimaVenta.cae} (Vto: {ultimaVenta.cae_vencimiento})
+                  CAE: {ultimaVenta.cae}
                 </span>
               )}
             </span>
@@ -204,7 +204,7 @@ export function VistaCaja() {
 
       {/* Cuerpo principal en 2 columnas */}
       <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
-        {/* Columna izquierda: Buscador HID + Catálogo */}
+        {/* Columna izquierda: Buscador + Catálogo */}
         <section className="flex min-h-0 flex-col p-5 lg:col-span-7">
           <div className="relative mb-4">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-muted" />
@@ -215,7 +215,7 @@ export function VistaCaja() {
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               onKeyDown={handleSearchKeyDown}
-              placeholder="Escanear código de barras o buscar producto..."
+              placeholder="Buscar producto o escanear..."
               className="w-full rounded-md border border-brand-border bg-brand-surface py-2.5 pl-10 pr-24 text-sm text-brand-espresso placeholder-brand-muted focus:border-brand-copper focus:outline-none"
             />
             <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-[11px] text-brand-muted">
@@ -329,7 +329,7 @@ export function VistaCaja() {
             {carrito.items.length === 0 && (
               <div className="flex h-full flex-col items-center justify-center text-center text-brand-muted">
                 <ShoppingCart className="mb-2 h-8 w-8 opacity-35" />
-                <p className="text-xs">Escaneá un producto o sumalo desde el móvil vinculado.</p>
+                <p className="text-xs">Agregá productos para iniciar la venta.</p>
               </div>
             )}
           </div>
@@ -355,7 +355,7 @@ export function VistaCaja() {
 
             <div className="mb-3 flex items-baseline justify-between rounded-md border border-brand-border bg-brand-canvas px-4 py-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-brand-ink">
-                Total a cobrar
+                Total
               </span>
               <span className="font-mono text-2xl font-bold tabular-nums text-brand-espresso">
                 ${carrito.total.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
@@ -372,7 +372,7 @@ export function VistaCaja() {
                 <Receipt className="h-4 w-4" />
                 <div className="text-left leading-tight">
                   <div>Comprobante X</div>
-                  <div className="text-[10px] font-normal opacity-80">Interno · F8</div>
+                  <div className="text-[10px] font-normal opacity-80">F8</div>
                 </div>
               </button>
 
@@ -385,7 +385,7 @@ export function VistaCaja() {
                 <FileCheck2 className="h-4 w-4" />
                 <div className="text-left leading-tight">
                   <div>Factura C</div>
-                  <div className="text-[10px] font-normal opacity-75">ARCA / AFIP · F9</div>
+                  <div className="text-[10px] font-normal opacity-75">F9</div>
                 </div>
               </button>
             </div>
@@ -395,7 +395,6 @@ export function VistaCaja() {
 
       <ModalQR
         abierto={qrAbierto}
-        clientesMoviles={carrito.clientes_moviles}
         onCerrar={() => setQrAbierto(false)}
       />
     </div>

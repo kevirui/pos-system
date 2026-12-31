@@ -4,21 +4,23 @@ import {
   BatteryCharging,
   BatteryLow,
   Power,
-  QrCode,
-  Smartphone,
-  Wifi,
-  WifiOff,
+  // === VERSIÓN POSTERIOR (v2): QR y estado WebSocket ===
+  // QrCode,
+  // Smartphone,
+  // Wifi,
+  // WifiOff,
 } from 'lucide-react';
 import type { BateriaInfo } from '../types/pos';
 import { BrandLogo } from './BrandLogo';
 
 interface HeaderCajaProps {
-  conectado: boolean;
-  clientesMoviles: number;
-  onAbrirQR: () => void;
+  // === VERSIÓN POSTERIOR (v2): props de carrito y QR móvil ===
+  conectado?: boolean;
+  clientesMoviles?: number;
+  onAbrirQR?: () => void;
 }
 
-export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCajaProps) {
+export function HeaderCaja(_props: HeaderCajaProps) {
   const [bateria, setBateria] = useState<BateriaInfo | null>(null);
   const [hora, setHora] = useState<string>('');
   const [confirmandoApagado, setConfirmandoApagado] = useState(false);
@@ -62,7 +64,7 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
     try {
       const res = await fetch('/api/sistema/apagar', { method: 'POST' });
       const data = await res.json();
-      setApagandoMsg(data.mensaje || 'Apagando sistema...');
+      setApagandoMsg(data.mensaje || 'Apagando equipo...');
       if (!data.ok) {
         window.setTimeout(() => {
           setApagandoMsg(null);
@@ -70,7 +72,7 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
         }, 3500);
       }
     } catch {
-      setApagandoMsg('No se pudo contactar al servicio local de apagado.');
+      setApagandoMsg('No se pudo apagar el equipo.');
       window.setTimeout(() => {
         setApagandoMsg(null);
         setConfirmandoApagado(false);
@@ -118,36 +120,15 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Estado de conexión */}
-          <div
-            className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium ${
-              conectado
-                ? 'border-brand-border bg-brand-canvas text-brand-olive'
-                : 'border-brand-terracotta/40 bg-brand-terracotta/10 text-brand-terracotta'
-            }`}
-          >
-            {conectado ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-            <span>{conectado ? 'Conectado' : 'Sin conexión'}</span>
+          {/* === VERSIÓN POSTERIOR (v2): Estado WebSocket y botón QR Celular ===
+          <div className="flex items-center gap-1.5 ...">
+            {conectado ? <Wifi /> : <WifiOff />}
           </div>
-
-          {/* Conectar celular */}
-          <button
-            type="button"
-            onClick={onAbrirQR}
-            className="flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-espresso transition-colors hover:border-brand-border-strong hover:bg-brand-subtle"
-            title="Conectar celular (F4)"
-          >
-            <QrCode className="h-3.5 w-3.5 text-brand-copper" />
-            <span>Celular</span>
-            {clientesMoviles > 0 && (
-              <span className="ml-0.5 flex items-center gap-0.5 rounded bg-brand-mist/40 px-1.5 py-0.5 text-[10px] font-semibold text-brand-slate">
-                <Smartphone className="h-3 w-3" />
-                {clientesMoviles}
-              </span>
-            )}
+          <button onClick={onAbrirQR}>
+            <QrCode /> Celular
           </button>
-
           <div className="mx-1 h-5 w-px bg-brand-border" />
+          */}
 
           {/* Indicador de batería */}
           {renderBateria()}

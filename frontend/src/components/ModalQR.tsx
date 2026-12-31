@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { RefreshCw, Smartphone, X } from 'lucide-react';
+import { RefreshCw, X } from 'lucide-react';
 import type { SesionQR } from '../types/pos';
+import { BrandLogo } from './BrandLogo';
 
 interface ModalQRProps {
   abierto: boolean;
@@ -40,8 +41,8 @@ export function ModalQR({ abierto, clientesMoviles, onCerrar }: ModalQRProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sky-400">
-            <Smartphone className="h-5 w-5" />
+          <div className="flex items-center gap-2.5">
+            <BrandLogo className="h-9 w-9 ring-1 ring-amber-500/40" priority={false} />
             <h2 className="text-lg font-bold text-white">Vincular Celular (LAN)</h2>
           </div>
           <button

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCarritoWS } from '../hooks/useCarritoWS';
 import type { Producto } from '../types/pos';
+import { BrandLogo } from './BrandLogo';
 
 interface VistaMovilProps {
   token: string;
@@ -147,7 +148,8 @@ export function VistaMovil({ token }: VistaMovilProps) {
   if (rechazado || !token) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-center text-slate-200">
-        <WifiOff className="mb-3 h-12 w-12 text-red-400" />
+        <BrandLogo className="mb-4 h-24 w-24 rounded-2xl ring-2 ring-amber-500/40" />
+        <WifiOff className="mb-2 h-8 w-8 text-red-400" />
         <h1 className="text-xl font-bold text-white">Sesión QR inválida o expirada</h1>
         <p className="mt-2 max-w-xs text-sm text-slate-400">
           Volvé a escanear el código QR desde la pantalla de la caja principal (tecla F4).
@@ -159,10 +161,13 @@ export function VistaMovil({ token }: VistaMovilProps) {
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 pb-24 text-slate-100">
       {/* Cabecera móvil */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-3">
-        <div>
-          <h1 className="text-base font-bold text-white">Buen Día Capilla</h1>
-          <p className="text-[11px] text-slate-400">Escáner Móvil · Carrito en vivo</p>
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <BrandLogo className="h-9 w-9 ring-1 ring-amber-500/40" />
+          <div>
+            <h1 className="text-base font-bold leading-tight text-white">Buen Día Capilla</h1>
+            <p className="text-[11px] text-slate-400">Escáner Móvil · Carrito en vivo</p>
+          </div>
         </div>
         <div
           className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${

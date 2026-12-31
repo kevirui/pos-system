@@ -6,11 +6,11 @@ import {
   Power,
   QrCode,
   Smartphone,
-  Store,
   Wifi,
   WifiOff,
 } from 'lucide-react';
 import type { BateriaInfo } from '../types/pos';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderCajaProps {
   conectado: boolean;
@@ -108,9 +108,7 @@ export function HeaderCaja({ conectado, clientesMoviles, onAbrirQR }: HeaderCaja
     <>
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500 text-slate-950">
-            <Store className="h-5 w-5" />
-          </div>
+          <BrandLogo className="h-10 w-10 ring-1 ring-amber-500/40" />
           <div>
             <h1 className="text-base font-bold leading-tight text-white">
               Buen Día Capilla

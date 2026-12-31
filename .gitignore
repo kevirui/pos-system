@@ -1,0 +1,55 @@
+# ==========================================
+# Buen Día Capilla - POS Local-First
+# ==========================================
+
+# Base de datos SQLite y archivos WAL
+*.db
+*.db-shm
+*.db-wal
+pos.db
+pos.db-shm
+pos.db-wal
+backend/data/*.db*
+
+# Entornos virtuales Python
+venv/
+.venv/
+env/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Variables de entorno y secretos
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Certificados fiscales ARCA / AFIP y claves privadas
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+*.csr
+backend/certs/*
+!backend/certs/.gitkeep
+
+# Frontend / Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Logs y temporales
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

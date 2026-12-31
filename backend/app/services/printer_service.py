@@ -2,9 +2,10 @@ import logging
 import socket
 import subprocess
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any
 
-from app.config import settings
+from app.config import REPO_ROOT, settings
 
 logger = logging.getLogger("pos.printer")
 
@@ -27,10 +28,67 @@ def _limpiar_ascii(texto: str) -> bytes:
     return texto.encode("cp850", errors="replace")
 
 
+def generar_logo_escpos(max_width: int = 240) -> bytes:
+    """
+    Convierte el logo a bitmap raster 1-bit ESC/POS (`GS v 0`) para impresoras térmicas.
+    - Las térmicas ESC/POS estándar son monocromáticas; si Pillow no está instalado, retorna b"".
+    - Para impresoras a color (navegador/PDF/CUPS gráfico), la UI usa BrandLogo en modo 'auto' (full color).
+    """
+    if not settings.pos_printer_logo_enabled:
+        return b""
+
+    candidatos = [
+        REPO_ROOT / "frontend" / "dist" / "assets" / "logo.png",
+        REPO_ROOT / "frontend" / "public" / "assets" / "logo.png",
+    ]
+    logo_path: Path | None = next((p for p in candidatos if p.is_file()), None)
+    if not logo_path:
+        return b""
+
+    try:
+        from PIL import Image  # Dependencia opcional en Debian/netbook
+
+        img = Image.open(logo_path).convert("L")
+        w, h = img.size
+        if w > max_width:
+            ratio = max_width / float(w)
+            w = max_width
+            h = max(1, int(h * ratio))
+            img = img.resize((w, h), Image.Resampling.LANCZOS)
+
+        # El ancho en bytes para GS v 0 debe ser múltiplo de 8 píxeles
+        w_bytes = (w + 7) // 8
+        w_padded = w_bytes * 8
+        if w_padded != w:
+            padded = Image.new("L", (w_padded, h), 255)
+            padded.paste(img, (0, 0))
+            img = padded
+
+        bw = img.convert("1")  # Floyd-Steinberg dithering automático
+        pixels = bw.load()
+        raster = bytearray()
+        for y in range(h):
+            for bx in range(w_bytes):
+                byte = 0
+                for bit in range(8):
+                    px = pixels[bx * 8 + bit, y]
+                    if px == 0:  # Negro = imprimir punto térmico
+                        byte |= 1 << (7 - bit)
+                raster.append(byte)
+
+        xL, xH = w_bytes & 0xFF, (w_bytes >> 8) & 0xFF
+        yL, yH = h & 0xFF, (h >> 8) & 0xFF
+        return CMD_ALIGN_CENTER + GS + b"v0\x00" + bytes([xL, xH, yL, yH]) + bytes(raster) + b"\n"
+    except Exception as exc:
+        logger.debug("Logo ESC/POS omitido (fallback texto): %s", exc)
+        return b""
+
+
 def generar_ticket_escpos(venta: dict[str, Any], items: list[dict[str, Any]]) -> bytes:
     """Genera el payload crudo ESC/POS (ancho 32 cols / 58mm compatible 80mm)."""
     buf = bytearray()
     buf += CMD_INIT
+    buf += generar_logo_escpos()
     buf += CMD_ALIGN_CENTER + CMD_BOLD_ON + CMD_DOUBLE_HEIGHT_ON
     buf += _limpiar_ascii("BUEN DIA CAPILLA\n")
     buf += CMD_NORMAL_SIZE + CMD_BOLD_OFF

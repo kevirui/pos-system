@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     pos_printer_cups_name: str = "termica80"
     pos_printer_net_host: str = "192.168.1.100"
     pos_printer_net_port: int = 9100
+    pos_printer_logo_enabled: bool = True
+    pos_printer_color_mode: str = "auto"  # auto | mono | color
 
     # ARCA / AFIP (Factura C)
     arca_modo: str = "stub"  # stub | homologacion | produccion

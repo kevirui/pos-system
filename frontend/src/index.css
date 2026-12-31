@@ -10,3 +10,20 @@ body,
   margin: 0;
   padding: 0;
 }
+
+/* Soporte dinámico de impresión para BrandLogo (color si la impresora lo permite, mono en B/N) */
+.brand-logo-color,
+.brand-logo-auto {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.brand-logo-mono {
+  filter: grayscale(1) contrast(1.45);
+}
+
+@media print and (monochrome) {
+  .brand-logo-auto {
+    filter: grayscale(1) contrast(1.45);
+  }
+}

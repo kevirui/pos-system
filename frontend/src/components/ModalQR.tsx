@@ -42,7 +42,7 @@ export function ModalQR({ abierto, clientesMoviles, onCerrar }: ModalQRProps) {
       <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <BrandLogo className="h-9 w-9 ring-1 ring-amber-500/40" priority={false} />
+            <BrandLogo className="h-9 w-9 ring-1 ring-amber-500/40" />
             <h2 className="text-lg font-bold text-white">Vincular Celular (LAN)</h2>
           </div>
           <button
